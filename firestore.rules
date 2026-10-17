@@ -1,0 +1,40 @@
+rules_version = '2';
+
+/*
+ * Regras de segurança do Firestore — MSM Engenharia e Consultoria
+ * ----------------------------------------------------------------
+ * - Qualquer visitante do site pode CRIAR um contato (create).
+ * - NINGUÉM pode ler, atualizar ou excluir pela internet (read/update/delete: false).
+ *   A leitura é feita apenas pelo painel do Firebase (console), com login.
+ *
+ * Publique estas regras em: Firebase Console > Firestore Database > Regras
+ */
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /contatos/{contatoId} {
+      allow create: if request.resource.data.keys().hasAll(['nome', 'email', 'telefone', 'servico', 'mensagem'])
+        && request.resource.data.nome is string
+        && request.resource.data.nome.size() >= 3
+        && request.resource.data.nome.size() <= 120
+        && request.resource.data.email is string
+        && request.resource.data.email.size() >= 5
+        && request.resource.data.email.size() <= 160
+        && request.resource.data.telefone is string
+        && request.resource.data.telefone.size() >= 10
+        && request.resource.data.servico is string
+        && request.resource.data.servico.size() >= 2
+        && request.resource.data.mensagem is string
+        && request.resource.data.mensagem.size() >= 10
+        && request.resource.data.mensagem.size() <= 3000
+        && request.resource.data.status == 'novo';
+
+      allow read, update, delete: if false;
+    }
+
+    // Qualquer outra coleção é bloqueada
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
