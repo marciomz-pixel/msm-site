@@ -1,6 +1,6 @@
 /* ============================================================
-   MSM Engenharia e Consultoria — Folha de estilo principal
-   Paleta extraída do emblema: azul marinho, azul brilhante e prateado
+   MSM Engenharia e Consultoria — Estilo (VERSÃO SEGURA)
+   Diferença: o conteúdo aparece SEM depender do JavaScript.
    ============================================================ */
 
 :root {
@@ -173,14 +173,11 @@ h1, h2, h3, h4 { font-family: var(--font-title); line-height: 1.2; color: var(--
 .hero {
   position: relative; min-height: 100vh; display: flex; align-items: center;
   background-color: var(--navy-dark);
+  background-image: linear-gradient(115deg, rgba(8,18,40,0.92) 0%, rgba(13,27,62,0.80) 45%, rgba(13,27,62,0.52) 100%);
   color: var(--white); overflow: hidden; padding: 160px 0 80px;
 }
 .hero__media { position: absolute; inset: 0; z-index: 0; }
 .hero__bg { width: 100%; height: 100%; object-fit: cover; }
-.hero__overlay {
-  position: absolute; inset: 0; z-index: 1;
-  background: linear-gradient(115deg, rgba(8,18,40,0.92) 0%, rgba(13,27,62,0.80) 45%, rgba(13,27,62,0.52) 100%);
-}
 .hero__inner { position: relative; z-index: 2; }
 .hero__content { max-width: 720px; }
 
@@ -215,14 +212,11 @@ h1, h2, h3, h4 { font-family: var(--font-title); line-height: 1.2; color: var(--
 .photo-ph::after {
   content: ''; position: absolute; inset: 14px; border: 1px solid rgba(255,255,255,0.16); border-radius: 8px; z-index: 5; pointer-events: none;
 }
-/* Foto do especialista: fundo sólido evita transparência aparecer o placeholder */
 .photo-img { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; object-fit: cover; background-color: var(--navy); }
-/* Placeholder (iniciais) — escondido via JS quando a foto carrega */
 .photo-ph__inner {
   position: absolute; inset: 0; z-index: 2;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
 }
-.photo-ph__inner.hidden { display: none; }
 .photo-ph__initials { font-family: var(--font-title); font-size: 5rem; font-weight: 800; color: rgba(255,255,255,0.92); letter-spacing: 0.06em; }
 .photo-ph__hint {
   display: inline-flex; align-items: center; gap: 6px;
@@ -426,9 +420,19 @@ h1, h2, h3, h4 { font-family: var(--font-title); line-height: 1.2; color: var(--
 .float-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
 .float-top:hover { background: var(--accent); }
 
-/* ---------- Animações de entrada ---------- */
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
-.reveal.visible { opacity: 1; transform: none; }
+/* ============================================================
+   ANIMAÇÕES DE ENTRADA — VERSÃO SEGURA
+   O conteúdo começa VISÍVEL. Só fica invisível se o JS confirmar
+   que está funcionando (classe .js-anim no <html>).
+   ============================================================ */
+.reveal { opacity: 1; transform: none; }
+
+html.js-anim .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+html.js-anim .reveal.visible { opacity: 1; transform: none; }
 
 /* ---------- Responsivo ---------- */
 @media (min-width: 600px) {
@@ -491,5 +495,5 @@ h1, h2, h3, h4 { font-family: var(--font-title); line-height: 1.2; color: var(--
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; }
+  html.js-anim .reveal { opacity: 1; transform: none; }
 }
