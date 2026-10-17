@@ -1,3 +1,4 @@
+<!-- MSM-V4 -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -243,13 +244,12 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
 @media (min-width:961px) and (max-width:1180px){.brand__logo{width:76px;height:76px}.brand__fallback{width:76px;height:76px}.brand__text strong{font-size:1.75rem}.nav__list{gap:16px}.nav{gap:18px}}
 
 /* ============================================================
-   MENU MOBILE — VERSÃO FINAL
+   MENU MOBILE — VERSÃO V4
    ============================================================ */
 @media (max-width:960px){
   .header__wa{display:none}
   .nav__toggle{display:block}
 
-  /* Painel: fixo na viewport (inset 0), não depende do tamanho do header */
   .nav{
     position:fixed;top:0;right:0;bottom:0;left:auto;
     width:min(320px,84vw);
@@ -267,7 +267,6 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
   .nav__cta{margin-top:20px;width:100%}
   .nav__close{display:block;position:absolute;top:22px;right:24px;padding:10px;font-size:1.8rem}
 
-  /* Fundo escuro atrás do painel */
   .nav-backdrop{position:fixed;inset:0;background:rgba(8,18,40,.6);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:var(--transition);z-index:150}
   .nav-backdrop.show{opacity:1;visibility:visible}
 
@@ -328,6 +327,7 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
     <div class="container about__grid">
       <div class="about__media">
         <div class="photo-ph">
+          <!-- MSM-V4: src aponta DIRETO para marcio.png (confirmado com HTTP 200) -->
           <img src="assets/marcio.png" alt="Marcio Menezes, engenheiro mecânico" class="photo-img" id="fotoMarcio">
           <div class="photo-ph__inner" id="fotoPlaceholder">
             <span class="photo-ph__initials">MM</span>
@@ -517,7 +517,7 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
   'use strict';
 
   /* ============================================================
-     CONFIGURAÇÕES
+     MSM-V4
      ============================================================ */
   var FIREBASE_CONFIG = {
     apiKey: "AIzaSyAdviDj8fvKeJtnxQcEPjSwhW1aXxF_zyk",
@@ -537,22 +537,20 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
   var emailjsAtivo = Boolean(EMAILJS_CONFIG.serviceId && EMAILJS_CONFIG.templateId && EMAILJS_CONFIG.publicKey);
 
   /* ============================================================
-     FOTO DO ESPECIALISTA — cache-buster + fallback em cadeia
+     FOTO — só esconde o placeholder; o src já é marcio.png
      ============================================================ */
   (function () {
     var img = document.getElementById('fotoMarcio');
     var ph  = document.getElementById('fotoPlaceholder');
     if (!img) return;
 
-    var versao = Date.now(); // quebra cache do navegador/CDN
     var fontes = [
-      'assets/marcio.png?v=' + versao,
-      'assets/marcio.jpg?v=' + versao,
-      'assets/marcio.jpeg?v=' + versao,
-      'assets/marcio.webp?v=' + versao,
-      'assets/Marcio.png?v=' + versao,
-      'marcio.png?v=' + versao,
-      'marcio.jpg?v=' + versao
+      'assets/marcio.png',
+      'assets/marcio.jpg',
+      'assets/marcio.jpeg',
+      'assets/marcio.webp',
+      'assets/Marcio.png',
+      'assets/marcio.PNG'
     ];
     var i = 0;
 
@@ -560,7 +558,7 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
     function falhou() {
       i++;
       if (i < fontes.length) img.src = fontes[i];
-      else img.remove();
+      else if (ph) ph.style.display = 'flex';
     }
 
     img.addEventListener('load', achou);
@@ -654,7 +652,7 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fecharMenu(); });
 
   /* ============================================================
-     FAQ (ACORDEÃO)
+     FAQ
      ============================================================ */
   document.querySelectorAll('.accordion__item').forEach(function (item) {
     var btn = item.querySelector('.accordion__header');
@@ -687,7 +685,7 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
   });
 
   /* ============================================================
-     FORMULÁRIO DE CONTATO
+     FORMULÁRIO
      ============================================================ */
   var form = document.getElementById('contatoForm');
   var submitBtn = document.getElementById('submitBtn');
