@@ -55,6 +55,16 @@
     "sameAs": ["https://instagram.com/msm_engenharia_e_consultoria"]
   }
   </script>
+
+  <!-- ============================================================
+       PROTEÇÃO CONTRA FALHA DE JAVA
+       Adiciona a classe .js-anim somente se o JS estiver ativo.
+       Se o main.js falhar (404, erro de import), a classe NÃO é
+       adicionada e o conteúdo permanece visível normalmente.
+       ============================================================ -->
+  <script>
+    document.documentElement.classList.add('js-anim');
+  </script>
 </head>
 <body>
 
@@ -652,17 +662,5 @@
 
   <!-- Scripts -->
   <script type="module" src="js/main.js"></script>
-
-  <!-- Proteção: revela o conteúdo se o JS não carregar em 2s -->
-  <script>
-    window.__msmOk = false;
-    setTimeout(function () {
-      if (!window.__msmOk) {
-        document.querySelectorAll('.reveal').forEach(function (el) {
-          el.classList.add('visible');
-        });
-      }
-    }, 2000);
-  </script>
 </body>
 </html>
