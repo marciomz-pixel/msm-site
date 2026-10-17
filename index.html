@@ -13,22 +13,29 @@
 <meta property="og:description" content="Projetos, laudos, inspeções e consultoria em engenharia de manutenção. Rio de Janeiro/RJ.">
 <meta property="og:locale" content="pt_BR">
 <link rel="icon" type="image/png" href="assets/favicon.png">
+
+<!-- ============================================================
+     FORÇA O TEMA CLARO
+     Estas 2 linhas impedem que o navegador ou extensões
+     (Dark Reader, modo escuro do Chrome) escureçam a página.
+     ============================================================ -->
+<meta name="color-scheme" content="light">
+<meta name="darkreader-lock">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
 
-<!-- ============================================================
-     FIREBASE (versão compat — carrega como script normal,
-     sem módulos, sem import, sem risco de erro de caminho)
-     ============================================================ -->
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 
 <style>
-:root{--navy:#0D1B3E;--navy-dark:#081228;--navy-soft:#14264D;--accent:#2B7FFF;--accent-dark:#1E63D6;--accent-soft:rgba(43,127,255,.12);--metallic:#C9D1DC;--light:#F4F7FB;--white:#fff;--dark:#0A1529;--text:#22303F;--muted:#64748B;--line:#E2E8F0;--whatsapp:#25D366;--radius:14px;--radius-sm:10px;--shadow:0 10px 30px rgba(13,27,62,.08);--shadow-lg:0 24px 60px rgba(13,27,62,.16);--transition:.35s cubic-bezier(.4,0,.2,1);--font-title:'Montserrat',system-ui,sans-serif;--font-body:'Inter',system-ui,sans-serif;--container:1180px}
+:root{
+  color-scheme: light;
+  --navy:#0D1B3E;--navy-dark:#081228;--navy-soft:#14264D;--accent:#2B7FFF;--accent-dark:#1E63D6;--accent-soft:rgba(43,127,255,.12);--metallic:#C9D1DC;--light:#F4F7FB;--white:#fff;--dark:#0A1529;--text:#22303F;--muted:#64748B;--line:#E2E8F0;--whatsapp:#25D366;--radius:14px;--radius-sm:10px;--shadow:0 10px 30px rgba(13,27,62,.08);--shadow-lg:0 24px 60px rgba(13,27,62,.16);--transition:.35s cubic-bezier(.4,0,.2,1);--font-title:'Montserrat',system-ui,sans-serif;--font-body:'Inter',system-ui,sans-serif;--container:1180px}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:112px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:112px;-webkit-text-size-adjust:100%;color-scheme:light}
 body{font-family:var(--font-body);color:var(--text);background:var(--white);line-height:1.65;font-size:16px;overflow-x:hidden}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit;text-decoration:none}
@@ -82,9 +89,10 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
 .nav__link:hover,.nav__link.active{color:var(--white)}
 .nav__link:hover::after,.nav__link.active::after{width:100%}
 .nav__close,.nav__toggle{display:none;color:var(--white);font-size:1.6rem;line-height:1}
-.hero{position:relative;min-height:100vh;display:flex;align-items:center;background-color:var(--navy-dark);background-image:linear-gradient(115deg,rgba(8,18,40,.92) 0%,rgba(13,27,62,.80) 45%,rgba(13,27,62,.52) 100%);color:var(--white);overflow:hidden;padding:160px 0 80px}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;background-color:var(--navy-dark);color:var(--white);overflow:hidden;padding:160px 0 80px}
 .hero__media{position:absolute;inset:0;z-index:0}
 .hero__bg{width:100%;height:100%;object-fit:cover}
+.hero__overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(115deg,rgba(8,18,40,.92) 0%,rgba(13,27,62,.80) 45%,rgba(13,27,62,.52) 100%)}
 .hero__inner{position:relative;z-index:2}
 .hero__content{max-width:720px}
 .hero__badge{display:inline-flex;align-items:center;gap:8px;background:rgba(43,127,255,.16);border:1px solid rgba(43,127,255,.4);color:#cfe2ff;padding:7px 16px;border-radius:999px;font-size:.82rem;font-weight:600;margin-bottom:24px}
@@ -94,6 +102,7 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
 .hero__scroll{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);color:var(--white);display:grid;place-items:center;font-size:1.2rem;animation:bounce 2.2s infinite;transition:var(--transition)}
 .hero__scroll:hover{background:var(--accent);border-color:var(--accent)}
 @keyframes bounce{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+.about{background:var(--white)}
 .about__grid{display:grid;grid-template-columns:1fr;gap:48px;align-items:center}
 .photo-ph{position:relative;aspect-ratio:4/5;border-radius:var(--radius);background:linear-gradient(160deg,var(--navy) 0%,var(--navy-soft) 60%,var(--accent) 140%);overflow:hidden;box-shadow:var(--shadow-lg)}
 .photo-ph::after{content:'';position:absolute;inset:14px;border:1px solid rgba(255,255,255,.16);border-radius:8px;z-index:5;pointer-events:none}
@@ -240,6 +249,7 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
     <div class="hero__media">
       <img src="assets/hero.jpg" alt="" class="hero__bg" onerror="if(!this.dataset.t){this.dataset.t='1';this.src='assets/hero.png';}else{this.onerror=null;this.src='https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=1920&q=80';}">
     </div>
+    <div class="hero__overlay"></div>
     <div class="container hero__inner">
       <div class="hero__content">
         <span class="hero__badge"><i class="ri-shield-star-line"></i> CREA-RJ 1990105174</span>
@@ -443,13 +453,9 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
 <button class="float-top" id="backToTop" aria-label="Voltar ao topo"><i class="ri-arrow-up-line"></i></button>
 
 <script>
-/* ============================================================
-   MSM — Script único (tudo embutido, sem imports externos)
-   ============================================================ */
 (function () {
   'use strict';
 
-  /* ---------- Firebase ---------- */
   var FIREBASE_CONFIG = {
     apiKey: "AIzaSyAdviDj8fvKeJtnxQcEPjSwhW1aXxF_zyk",
     authDomain: "msm-engenharia.firebaseapp.com",
@@ -469,11 +475,9 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
     console.warn('[MSM] Firebase não inicializou:', e.message);
   }
 
-  /* ---------- Ano no rodapé ---------- */
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  /* ---------- Header ao rolar + voltar ao topo ---------- */
   var header = document.getElementById('header');
   var backToTop = document.getElementById('backToTop');
   function onScroll() {
@@ -484,7 +488,6 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
   onScroll();
   if (backToTop) backToTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
-  /* ---------- Menu mobile ---------- */
   var nav = document.getElementById('nav');
   var navToggle = document.getElementById('navToggle');
   var navClose = document.getElementById('navClose');
@@ -501,7 +504,6 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
   if (nav) nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', fecharMenu); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fecharMenu(); });
 
-  /* ---------- FAQ (acordeão) ---------- */
   document.querySelectorAll('.accordion__item').forEach(function (item) {
     var btn = item.querySelector('.accordion__header');
     var body = item.querySelector('.accordion__body');
@@ -520,7 +522,6 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
     });
   });
 
-  /* ---------- Máscara de telefone ---------- */
   var tel = document.getElementById('telefone');
   if (tel) tel.addEventListener('input', function (e) {
     var v = e.target.value.replace(/\D/g, '').slice(0, 11);
@@ -530,7 +531,6 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
     e.target.value = v;
   });
 
-  /* ---------- Formulário de contato ---------- */
   var form = document.getElementById('contatoForm');
   var submitBtn = document.getElementById('submitBtn');
   var feedback = document.getElementById('formFeedback');
@@ -569,7 +569,6 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
         lgpd: form.lgpd.checked
       };
 
-      // Anti-spam (honeypot)
       if (form.website.value.trim() !== '') {
         if (feedback) { feedback.textContent = 'Mensagem recebida! Obrigado pelo contato.'; feedback.classList.add('success'); }
         form.reset();
@@ -604,9 +603,7 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
       }
 
       if (!db) {
-        setTimeout(function () {
-          finalizar('Mensagem recebida! (Demonstração — Firebase não conectou.)', 'success');
-        }, 800);
+        setTimeout(function () { finalizar('Mensagem recebida! (Demonstração — Firebase não conectou.)', 'success'); }, 800);
         return;
       }
 
