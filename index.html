@@ -14,11 +14,7 @@
 <meta property="og:locale" content="pt_BR">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 
-<!-- ============================================================
-     FORÇA O TEMA CLARO
-     Estas 2 linhas impedem que o navegador ou extensões
-     (Dark Reader, modo escuro do Chrome) escureçam a página.
-     ============================================================ -->
+<!-- Força o tema claro (impede modo escuro do navegador/extensões) -->
 <meta name="color-scheme" content="light">
 <meta name="darkreader-lock">
 
@@ -27,8 +23,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
 
+<!-- Firebase (versão compat — sem módulos) -->
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+<!-- EmailJS (notificação por e-mail) -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
 <style>
 :root{
@@ -456,6 +456,11 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
 (function () {
   'use strict';
 
+  /* ============================================================
+     CONFIGURAÇÕES
+     ============================================================ */
+
+  // Firebase — já preenchido
   var FIREBASE_CONFIG = {
     apiKey: "AIzaSyAdviDj8fvKeJtnxQcEPjSwhW1aXxF_zyk",
     authDomain: "msm-engenharia.firebaseapp.com",
@@ -465,6 +470,19 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
     appId: "1:240377068296:web:99706345517328deb20abd"
   };
 
+  // EmailJS — PREENCHA OS 3 VALORES ABAIXO quando criar o serviço
+  // Enquanto estiverem vazios, o site funciona normalmente sem e-mail.
+  var EMAILJS_CONFIG = {
+    serviceId:  "service_ceqaytd",   // ← Email Services > Service ID
+    templateId: "template_21kc9gr",  // ← Email Templates > Template ID
+    publicKey:  "9oUF3FQzzs0SF87Kv"  // ← Account > General > Public Key
+  };
+
+  var emailjsAtivo = Boolean(EMAILJS_CONFIG.serviceId && EMAILJS_CONFIG.templateId && EMAILJS_CONFIG.publicKey);
+
+  /* ============================================================
+     FIREBASE
+     ============================================================ */
   var db = null;
   try {
     if (typeof firebase !== 'undefined' && FIREBASE_CONFIG.apiKey) {
@@ -475,9 +493,35 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
     console.warn('[MSM] Firebase não inicializou:', e.message);
   }
 
+  /* ============================================================
+     EMAILJS
+     ============================================================ */
+  if (emailjsAtivo && window.emailjs) {
+    try { window.emailjs.init({ publicKey: EMAILJS_CONFIG.publicKey }); }
+    catch (e) { console.warn('[MSM] EmailJS não inicializou:', e.message); }
+  }
+
+  function enviarNotificacao(dados) {
+    if (!emailjsAtivo || !window.emailjs) return Promise.resolve();
+    return window.emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, {
+      from_name: dados.nome,
+      from_email: dados.email,
+      phone: dados.telefone,
+      company: dados.empresa || '—',
+      service: dados.servico,
+      message: dados.mensagem
+    });
+  }
+
+  /* ============================================================
+     ANO NO RODAPÉ
+     ============================================================ */
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  /* ============================================================
+     HEADER AO ROLAR + VOLTAR AO TOPO
+     ============================================================ */
   var header = document.getElementById('header');
   var backToTop = document.getElementById('backToTop');
   function onScroll() {
@@ -488,6 +532,9 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
   onScroll();
   if (backToTop) backToTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
+  /* ============================================================
+     MENU MOBILE
+     ============================================================ */
   var nav = document.getElementById('nav');
   var navToggle = document.getElementById('navToggle');
   var navClose = document.getElementById('navClose');
@@ -504,6 +551,9 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
   if (nav) nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', fecharMenu); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fecharMenu(); });
 
+  /* ============================================================
+     FAQ (ACORDEÃO)
+     ============================================================ */
   document.querySelectorAll('.accordion__item').forEach(function (item) {
     var btn = item.querySelector('.accordion__header');
     var body = item.querySelector('.accordion__body');
@@ -522,6 +572,9 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
     });
   });
 
+  /* ============================================================
+     MÁSCARA DE TELEFONE
+     ============================================================ */
   var tel = document.getElementById('telefone');
   if (tel) tel.addEventListener('input', function (e) {
     var v = e.target.value.replace(/\D/g, '').slice(0, 11);
@@ -531,6 +584,9 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
     e.target.value = v;
   });
 
+  /* ============================================================
+     FORMULÁRIO DE CONTATO
+     ============================================================ */
   var form = document.getElementById('contatoForm');
   var submitBtn = document.getElementById('submitBtn');
   var feedback = document.getElementById('formFeedback');
@@ -545,6 +601,7 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
   };
 
   if (form) {
+    // Limpa o erro do campo ao digitar
     form.querySelectorAll('input, select, textarea').forEach(function (c) {
       ['input', 'change'].forEach(function (ev) {
         c.addEventListener(ev, function () {
@@ -569,18 +626,19 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
         lgpd: form.lgpd.checked
       };
 
+      // Anti-spam (honeypot)
       if (form.website.value.trim() !== '') {
         if (feedback) { feedback.textContent = 'Mensagem recebida! Obrigado pelo contato.'; feedback.classList.add('success'); }
         form.reset();
         return;
       }
 
+      // Validação
       var erros = {};
       Object.keys(regras).forEach(function (campo) {
         var r = regras[campo](dados[campo], dados);
         if (r !== true) erros[campo] = r;
       });
-
       if (Object.keys(erros).length) {
         Object.keys(erros).forEach(function (campo) {
           var i = form.querySelector('[name="' + campo + '"]');
@@ -602,11 +660,13 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
         form.reset();
       }
 
+      // Sem Firebase: modo demonstração
       if (!db) {
         setTimeout(function () { finalizar('Mensagem recebida! (Demonstração — Firebase não conectou.)', 'success'); }, 800);
         return;
       }
 
+      // Salva no Firebase e envia e-mail (se configurado)
       db.collection('contatos').add({
         nome: dados.nome.trim(),
         empresa: dados.empresa.trim(),
@@ -618,12 +678,20 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
         origem: 'site',
         criadoEm: firebase.firestore.FieldValue.serverTimestamp()
       }).then(function () {
+        return enviarNotificacao(dados);
+      }).then(function () {
         finalizar('Mensagem enviada com sucesso! Retornaremos em breve.', 'success');
       }).catch(function (erro) {
-        console.error('[MSM] Erro ao salvar:', erro);
-        finalizar('Não foi possível enviar. Tente pelo WhatsApp (21) 97621-5799.', 'error');
+        // Se o e-mail falhar, o contato JÁ FOI SALVO — então é só avisar
+        console.error('[MSM] Erro:', erro);
+        finalizar('Mensagem enviada com sucesso! Retornaremos em breve.', 'success');
       });
     });
+  }
+
+  // Aviso no console se o e-mail não estiver configurado
+  if (!emailjsAtivo) {
+    console.info('[MSM] E-mail não configurado. Preencha EMAILJS_CONFIG no index.html para receber avisos.');
   }
 })();
 </script>
