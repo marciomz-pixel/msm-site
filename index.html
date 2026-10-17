@@ -652,5 +652,17 @@
 
   <!-- Scripts -->
   <script type="module" src="js/main.js"></script>
+
+  <!-- Proteção: revela o conteúdo se o JS não carregar em 2s -->
+  <script>
+    window.__msmOk = false;
+    setTimeout(function () {
+      if (!window.__msmOk) {
+        document.querySelectorAll('.reveal').forEach(function (el) {
+          el.classList.add('visible');
+        });
+      }
+    }, 2000);
+  </script>
 </body>
 </html>
