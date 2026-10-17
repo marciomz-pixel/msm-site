@@ -1,4 +1,4 @@
-<!-- MSM-V5 -->
+<!-- MSM-V4 -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -69,27 +69,21 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
 .btn--whatsapp:hover{background:#1ebe5b;transform:translateY(-2px)}
 .btn:disabled{opacity:.65;cursor:not-allowed;transform:none!important}
 
-/* ============================================================
-   TOPBAR — V5
-   Barra fixa. NÃO tem backdrop-filter (isso criaria um containing
-   block e quebraria o painel do menu). Fundo sólido quando rolar.
-   ============================================================ */
-.topbar{position:fixed;inset:0 0 auto 0;z-index:200;padding:18px 0;transition:padding .35s ease,background-color .35s ease,box-shadow .35s ease}
-.topbar.scrolled{background:rgba(9,17,38,.96);box-shadow:0 4px 24px rgba(8,18,40,.28);padding:10px 0}
+/* ---------- HEADER ---------- */
+.header{position:fixed;inset:0 0 auto 0;z-index:200;padding:18px 0;transition:var(--transition);background:transparent}
+.header.scrolled{background:rgba(8,18,40,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 4px 24px rgba(8,18,40,.28);padding:10px 0}
 .header__inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-width:0}
 .brand{display:flex;align-items:center;gap:16px;min-width:0}
 .brand__logo{width:84px;height:84px;object-fit:contain;flex-shrink:0;transition:var(--transition)}
-.topbar.scrolled .brand__logo{width:64px;height:64px}
+.header.scrolled .brand__logo{width:64px;height:64px}
 .brand--footer .brand__logo{width:74px;height:74px}
 .brand__fallback{display:none;width:84px;height:84px;border-radius:50%;background:linear-gradient(160deg,var(--navy-soft),var(--accent));color:var(--white);font-family:var(--font-title);font-weight:800;font-size:1.1rem;letter-spacing:.03em;place-items:center;flex-shrink:0}
 .brand__fallback.show{display:grid}
-.topbar.scrolled .brand__fallback{width:64px;height:64px;font-size:.95rem}
+.header.scrolled .brand__fallback{width:64px;height:64px;font-size:.95rem}
 .brand--footer .brand__fallback{width:74px;height:74px;font-size:1rem}
 .brand__text{display:flex;flex-direction:column;line-height:1.02;color:var(--white);min-width:0}
 .brand__text strong{font-family:var(--font-title);font-size:1.9rem;font-weight:800;letter-spacing:.05em}
 .brand__text small{font-size:.64rem;font-weight:500;letter-spacing:.06em;opacity:.78;margin-top:4px}
-
-/* ---------- NAV (desktop: item da linha) ---------- */
 .nav{display:flex;align-items:center;gap:26px;min-width:0}
 .nav__list{display:flex;align-items:center;gap:22px}
 .nav__link{position:relative;color:rgba(255,255,255,.88);font-weight:500;font-size:.95rem;padding:4px 0;transition:var(--transition)}
@@ -117,11 +111,12 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
 .about{background:var(--white)}
 .about__grid{display:grid;grid-template-columns:1fr;gap:48px;align-items:center}
 .about__media{min-width:0}
-/* MSM-V5: gradiente é a CAMADA BASE. A foto (img) cobre por cima.
-   Se a foto falhar, resta um degradê limpo — sem estado "quebrado". */
 .photo-ph{position:relative;aspect-ratio:4/5;border-radius:var(--radius);background:linear-gradient(160deg,var(--navy) 0%,var(--navy-soft) 60%,var(--accent) 140%);overflow:hidden;box-shadow:var(--shadow-lg)}
 .photo-ph::after{content:'';position:absolute;inset:14px;border:1px solid rgba(255,255,255,.16);border-radius:8px;z-index:5;pointer-events:none}
-.photo-img{position:absolute;inset:0;z-index:3;width:100%;height:100%;object-fit:cover;object-position:center top;background-color:var(--navy)}
+.photo-img{position:absolute;inset:0;z-index:3;width:100%;height:100%;object-fit:cover;background-color:var(--navy)}
+.photo-ph__inner{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px}
+.photo-ph__initials{font-family:var(--font-title);font-size:5rem;font-weight:800;color:rgba(255,255,255,.92);letter-spacing:.06em}
+.photo-ph__hint{display:inline-flex;align-items:center;gap:6px;background:rgba(8,18,40,.7);color:rgba(255,255,255,.85);padding:6px 14px;border-radius:999px;font-size:.78rem;white-space:nowrap}
 .about__card{display:flex;align-items:center;gap:14px;margin-top:-38px;margin-left:18px;position:relative;z-index:6;background:var(--white);border-radius:var(--radius-sm);padding:14px 18px;box-shadow:var(--shadow);border-left:4px solid var(--accent);min-width:0}
 .about__card i{font-size:1.6rem;color:var(--accent);flex-shrink:0}
 .about__card strong{display:block;font-family:var(--font-title);color:var(--navy)}
@@ -249,20 +244,15 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
 @media (min-width:961px) and (max-width:1180px){.brand__logo{width:76px;height:76px}.brand__fallback{width:76px;height:76px}.brand__text strong{font-size:1.75rem}.nav__list{gap:16px}.nav{gap:18px}}
 
 /* ============================================================
-   MENU MOBILE — V5
-   O <nav> está FORA do header (filho direto do body), então:
-   • seu containing block é a VIEWPORT (nenhum ancestral com
-     backdrop-filter/transform/filter)
-   • top:0 + bottom:0 = altura total da tela, SEMPRE
-   • z-index 120 fica dentro do contexto do .topbar (200),
-     acima do fundo escuro (150) e acima da marca/botão
+   MENU MOBILE — VERSÃO V4
    ============================================================ */
 @media (max-width:960px){
   .header__wa{display:none}
   .nav__toggle{display:block}
+
   .nav{
     position:fixed;top:0;right:0;bottom:0;left:auto;
-    height:100%;width:min(320px,84vw);
+    width:min(320px,84vw);
     flex-direction:column;align-items:flex-start;justify-content:flex-start;
     gap:8px;background:var(--navy-dark);padding:84px 30px 30px;
     transform:translateX(100%);
@@ -277,7 +267,7 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
   .nav__cta{margin-top:20px;width:100%}
   .nav__close{display:block;position:absolute;top:22px;right:24px;padding:10px;font-size:1.8rem}
 
-  .nav-backdrop{position:fixed;inset:0;background:rgba(8,18,40,.6);opacity:0;visibility:hidden;transition:var(--transition);z-index:150}
+  .nav-backdrop{position:fixed;inset:0;background:rgba(8,18,40,.6);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:var(--transition);z-index:150}
   .nav-backdrop.show{opacity:1;visibility:visible}
 
   html,body{overflow-x:hidden;max-width:100%}
@@ -289,31 +279,29 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
 </head>
 <body>
 
-<!-- MSM-V5: topbar contém a barra; o <nav> é IRMÃO dela, filho direto do body -->
-<div class="topbar" id="topbar">
+<header class="header" id="header">
   <div class="container header__inner">
     <a href="#inicio" class="brand" aria-label="MSM Engenharia e Consultoria — Início">
       <span class="brand__fallback" aria-hidden="true">MSM</span>
       <img src="assets/logo.png" alt="Logomarca MSM Engenharia e Consultoria" class="brand__logo" width="84" height="84" onerror="this.style.display='none';this.previousElementSibling.classList.add('show')">
       <span class="brand__text"><strong>MSM</strong><small>Engenharia e Consultoria</small></span>
     </a>
+    <nav class="nav" id="nav" aria-label="Navegação principal">
+      <button class="nav__close" id="navClose" aria-label="Fechar menu"><i class="ri-close-line"></i></button>
+      <ul class="nav__list">
+        <li><a href="#inicio" class="nav__link">Início</a></li>
+        <li><a href="#sobre" class="nav__link">Sobre</a></li>
+        <li><a href="#servicos" class="nav__link">Serviços</a></li>
+        <li><a href="#diferenciais" class="nav__link">Diferenciais</a></li>
+        <li><a href="#processo" class="nav__link">Como funciona</a></li>
+        <li><a href="#faq" class="nav__link">Dúvidas</a></li>
+      </ul>
+      <a href="#contato" class="btn btn--accent nav__cta">Solicitar orçamento</a>
+    </nav>
     <a class="btn btn--whatsapp header__wa" href="https://wa.me/5521976215799?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener"><i class="ri-whatsapp-line"></i><span>WhatsApp</span></a>
     <button class="nav__toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><i class="ri-menu-line"></i></button>
   </div>
-</div>
-
-<nav class="nav" id="nav" aria-label="Navegação principal">
-  <button class="nav__close" id="navClose" aria-label="Fechar menu"><i class="ri-close-line"></i></button>
-  <ul class="nav__list">
-    <li><a href="#inicio" class="nav__link">Início</a></li>
-    <li><a href="#sobre" class="nav__link">Sobre</a></li>
-    <li><a href="#servicos" class="nav__link">Serviços</a></li>
-    <li><a href="#diferenciais" class="nav__link">Diferenciais</a></li>
-    <li><a href="#processo" class="nav__link">Como funciona</a></li>
-    <li><a href="#faq" class="nav__link">Dúvidas</a></li>
-  </ul>
-  <a href="#contato" class="btn btn--accent nav__cta">Solicitar orçamento</a>
-</nav>
+</header>
 
 <main>
   <section class="hero" id="inicio">
@@ -339,9 +327,12 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
     <div class="container about__grid">
       <div class="about__media">
         <div class="photo-ph">
-          <!-- MSM-V5: tenta .jpg (leve) antes do .png (pesado).
-               Sem placeholder com letras: se falhar, fica só o degradê. -->
-          <img src="assets/marcio.jpg" alt="Marcio Menezes, engenheiro mecânico" class="photo-img" id="fotoMarcio" width="800" height="1000" fetchpriority="high" decoding="async">
+          <!-- MSM-V4: src aponta DIRETO para marcio.png (confirmado com HTTP 200) -->
+          <img src="assets/marcio.png" alt="Marcio Menezes, engenheiro mecânico" class="photo-img" id="fotoMarcio">
+          <div class="photo-ph__inner" id="fotoPlaceholder">
+            <span class="photo-ph__initials">MM</span>
+            <span class="photo-ph__hint"><i class="ri-image-add-line"></i> Foto do especialista</span>
+          </div>
         </div>
         <div class="about__card">
           <i class="ri-user-star-line"></i>
@@ -525,7 +516,9 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
 (function () {
   'use strict';
 
-  /* ================= MSM-V5 ================= */
+  /* ============================================================
+     MSM-V4
+     ============================================================ */
   var FIREBASE_CONFIG = {
     apiKey: "AIzaSyAdviDj8fvKeJtnxQcEPjSwhW1aXxF_zyk",
     authDomain: "msm-engenharia.firebaseapp.com",
@@ -544,27 +537,36 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
   var emailjsAtivo = Boolean(EMAILJS_CONFIG.serviceId && EMAILJS_CONFIG.templateId && EMAILJS_CONFIG.publicKey);
 
   /* ============================================================
-     FOTO — fallback em cadeia (.jpg leve primeiro)
+     FOTO — só esconde o placeholder; o src já é marcio.png
      ============================================================ */
   (function () {
     var img = document.getElementById('fotoMarcio');
+    var ph  = document.getElementById('fotoPlaceholder');
     if (!img) return;
+
     var fontes = [
+      'assets/marcio.png',
       'assets/marcio.jpg',
       'assets/marcio.jpeg',
-      'assets/marcio.png',
       'assets/marcio.webp',
-      'assets/Marcio.jpg'
+      'assets/Marcio.png',
+      'assets/marcio.PNG'
     ];
     var i = 0;
-    img.addEventListener('error', function () {
+
+    function achou() { if (ph) ph.style.display = 'none'; }
+    function falhou() {
       i++;
       if (i < fontes.length) img.src = fontes[i];
-      else img.remove();
-    });
-    if (img.complete && img.naturalWidth === 0) {
-      i = 1;
-      if (i < fontes.length) img.src = fontes[i];
+      else if (ph) ph.style.display = 'flex';
+    }
+
+    img.addEventListener('load', achou);
+    img.addEventListener('error', falhou);
+
+    if (img.complete) {
+      if (img.naturalWidth > 0) achou();
+      else falhou();
     }
   })();
 
@@ -608,12 +610,12 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   /* ============================================================
-     TOPBAR AO ROLAR + VOLTAR AO TOPO
+     HEADER AO ROLAR + VOLTAR AO TOPO
      ============================================================ */
-  var topbar = document.getElementById('topbar');
+  var header = document.getElementById('header');
   var backToTop = document.getElementById('backToTop');
   function onScroll() {
-    if (topbar) topbar.classList.toggle('scrolled', window.scrollY > 40);
+    if (header) header.classList.toggle('scrolled', window.scrollY > 40);
     if (backToTop) backToTop.classList.toggle('show', window.scrollY > 500);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -630,21 +632,17 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
   backdrop.className = 'nav-backdrop';
   document.body.appendChild(backdrop);
 
-  function travarPagina(sim) {
-    document.body.style.overflow = sim ? 'hidden' : '';
-    document.documentElement.style.overflow = sim ? 'hidden' : '';
-  }
   function abrirMenu() {
     nav.classList.add('open');
     backdrop.classList.add('show');
     navToggle.setAttribute('aria-expanded', 'true');
-    travarPagina(true);
+    document.body.style.overflow = 'hidden';
   }
   function fecharMenu() {
     nav.classList.remove('open');
     backdrop.classList.remove('show');
     navToggle.setAttribute('aria-expanded', 'false');
-    travarPagina(false);
+    document.body.style.overflow = '';
   }
 
   if (navToggle) navToggle.addEventListener('click', abrirMenu);
@@ -652,10 +650,6 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.2;color:var(--navy);font
   backdrop.addEventListener('click', fecharMenu);
   if (nav) nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', fecharMenu); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fecharMenu(); });
-  // Se a janela for redimensionada para desktop, garante o destravamento
-  window.addEventListener('resize', function () {
-    if (window.innerWidth > 960) fecharMenu();
-  });
 
   /* ============================================================
      FAQ
