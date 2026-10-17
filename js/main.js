@@ -6,7 +6,7 @@ import { salvarContato, firebaseAtivo } from './firebase.js';
 import { emailConfig } from './firebase-config.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-
+ window.__msmOk = true;
   /* ---------- Ano no rodapé ---------- */
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
