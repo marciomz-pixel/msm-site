@@ -16,3 +16,16 @@ npm-debug.log*
 # Variáveis de ambiente
 .env
 .env.local
+.env.*.local
+
+# Testes e relatórios locais (E2E / cobertura)
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+coverage/
+
+# Cache e arquivos temporários
+.cache/
+.tmp/
+*.tmp
